@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sites Profissionais — Vitor Yunes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sites profissionais para advogados, imobiliárias, construtoras e negócios locais. No ar em poucos dias, com domínio e hospedagem do 1º ano inclusos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+/* Layout: vitrine de estúdio — os três modelos são as estrelas, mostrados como telas de celular; texto curto, preço às claras */
+:root{
+  --bg:#F1F2F4; --surface:#FFFFFF; --ink:#13151B; --muted:#5A606C; --line:#D9DCE2; --accent:#2B4EFF; --on-accent:#FFFFFF; --soft:#E6EBFF;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px));
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1015;--surface:#171A21;--ink:#EDEEF1;--muted:#9AA1AE;--line:#272B34;--accent:#6F86FF;--on-accent:#0E1015;--soft:#1C2340;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1015;--surface:#171A21;--ink:#EDEEF1;--muted:#9AA1AE;--line:#272B34;--accent:#6F86FF;--on-accent:#0E1015;--soft:#1C2340;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:clamp(1rem,.96rem + .2vw,1.07rem);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1;letter-spacing:-.025em;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{font-family:var(--display);font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.02em}
+.brand span{color:var(--muted);font-weight:500}
+.nav{display:flex;gap:24px;font-size:.93rem}
+.nav a{text-decoration:none;color:var(--muted)}.nav a:hover{color:var(--ink)}
+@media (max-width:760px){.nav{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:12px;font:600 .97rem var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn--accent{background:var(--accent);color:var(--on-accent)}
+.btn--accent:hover{background:var(--ink);color:var(--bg)}
+.btn--line{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);background:var(--surface)}
+.btn--line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:18px;height:18px}
+.top .btn{padding:10px 16px;font-size:.9rem}
+
+/* Hero */
+.hero{padding-block:clamp(40px,7vw,96px) clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(2.6rem,1.2rem + 5vw,5.4rem)}
+.hero p.lede{margin-top:22px;font-size:clamp(1.1rem,1rem + .5vw,1.35rem);color:var(--muted);max-width:40ch;line-height:1.45}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.88rem;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:600}
+
+/* Celulares */
+.phones{position:relative;height:clamp(380px,48vw,560px);max-width:100%}
+.phone{position:absolute;width:clamp(150px,19vw,230px);aspect-ratio:9/19;border-radius:28px;background:var(--ink);padding:7px;box-shadow:0 30px 60px -30px rgba(10,14,40,.55)}
+.phone .screen{width:100%;height:100%;border-radius:22px;overflow:hidden;position:relative;background:#000}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.phone .bar{position:absolute;left:0;right:0;bottom:0;padding:14px 12px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff}
+.phone .bar b{display:block;font-family:var(--display);font-size:.95rem;line-height:1.1}
+.phone .bar small{font-size:.7rem;opacity:.85}
+.phone:nth-child(1){left:2%;top:12%;transform:rotate(-7deg)}
+.phone:nth-child(2){left:34%;top:0;z-index:2}
+.phone:nth-child(3){right:2%;top:14%;transform:rotate(7deg)}
+
+/* Seções */
+.sec{padding-block:clamp(56px,8vw,112px)}
+.sec__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.sec__head h2{font-size:clamp(2rem,1.3rem + 2.8vw,3.6rem)}
+.sec__head p{color:var(--muted);max-width:44ch}
+@media (max-width:820px){.sec__head{grid-template-columns:1fr}}
+
+/* Modelos */
+.models{display:grid;gap:20px}
+.model{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.model:nth-child(even) .model__img{order:2}
+@media (max-width:820px){.model{grid-template-columns:1fr}.model:nth-child(even) .model__img{order:0}}
+.model__img{position:relative;min-height:280px;overflow:hidden}
+.model__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.model:hover .model__img img{transform:scale(1.04)}
+.model__body{padding:clamp(22px,3.5vw,44px);display:grid;gap:16px;align-content:center}
+.tag{justify-self:start;background:var(--soft);color:var(--accent);font-weight:600;font-size:.85rem;padding:6px 12px;border-radius:999px}
+.model h3{font-size:clamp(1.7rem,1.2rem + 1.6vw,2.4rem)}
+.model ul{margin:0;padding-left:1.1em;color:var(--muted);display:grid;gap:4px}
+.price{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:-.02em}
+.price small{font-family:var(--body);font-weight:500;font-size:.88rem;color:var(--muted);letter-spacing:0}
+.model .actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Etapas */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:8px;align-content:start}
+.steps li::before{content:counter(s);font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.steps b{font-size:1.05rem}
+.steps span{color:var(--muted);font-size:.94rem}
+
+/* Preços */
+.prices{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.prices table{width:100%;border-collapse:collapse;min-width:640px;font-variant-numeric:tabular-nums}
+.prices th,.prices td{padding:16px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.prices tr:last-child td{border-bottom:0}
+.prices th{font-size:.85rem;color:var(--muted);font-weight:600}
+.prices td:first-child{font-family:var(--display);font-weight:700;font-size:1.15rem}
+.prices .hl{background:var(--soft)}
+.note{margin-top:14px;color:var(--muted);font-size:.92rem}
+.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media (max-width:820px){.extras{grid-template-columns:1fr}}
+.extras div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:6px}
+.extras b{font-family:var(--display);font-size:1.2rem}
+.extras span{color:var(--muted);font-size:.94rem}
+
+/* Perguntas */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding-block:20px;font-weight:600;font-size:1.08rem;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:20px;color:var(--muted);max-width:62ch}
+
+/* Final */
+.final{background:var(--ink);color:var(--bg);border-radius:28px;padding:clamp(32px,6vw,72px);display:grid;gap:20px;justify-items:start}
+.final h2{font-size:clamp(2rem,1.3rem + 3vw,3.8rem);max-width:16ch}
+.final p{color:color-mix(in srgb,var(--bg) 72%,transparent);max-width:46ch}
+.final .btn--accent:hover{background:var(--bg);color:var(--ink)}
+footer{padding-block:32px 48px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+.wa{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:55;width:58px;height:58px;border-radius:50%;background:#1F7A4D;color:#fff;display:grid;place-items:center;box-shadow:0 10px 30px -10px rgba(0,0,0,.45);transition:transform .25s var(--ease)}
+.wa:hover{transform:scale(1.06)}.wa svg{width:28px;height:28px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Vitor Yunes <span>Sites</span></a>
+    <nav class="nav" aria-label="Seções"><a href="#modelos">Modelos</a><a href="#como-funciona">Como funciona</a><a href="#precos">Preços</a><a href="#perguntas">Perguntas</a></nav>
+    <a class="btn btn--accent" href="https://wa.me/5517981712836?text=Ol%C3%A1%2C%20vi%20os%20modelos%20de%20site%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div>
+        <h1 class="split">Seu negócio no Google e no WhatsApp, em poucos dias</h1>
+        <p class="lede">Sites profissionais para escritórios, imobiliárias, construtoras e negócios locais. A gente cria, coloca no ar e cuida do site. Você só atende os clientes que chegam.</p>
+        <div class="cta">
+          <a class="btn btn--accent" href="#modelos">Ver os modelos</a>
+          <a class="btn btn--line" href="https://wa.me/5517981712836?text=Ol%C3%A1%2C%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Pedir um orçamento</a>
+        </div>
+        <ul class="facts">
+          <li><b>24h a 5 dias</b> para ficar pronto</li>
+          <li><b>1º ano</b> de domínio e hospedagem incluso</li>
+          <li><b>Domínio</b> no seu nome</li>
+        </ul>
+      </div>
+      <div class="phones" aria-hidden="true">
+        <div class="phone"><div class="screen"><img src="img/helena-duarte-retrato.webp" alt="" width="576" height="720"><div class="bar"><b>Helena Duarte Advocacia</b><small>Plano Expresso</small></div></div></div>
+        <div class="phone"><div class="screen"><img src="img/destaque-inicio.webp" alt="" width="1400" height="788" style="object-position:30% 50%"><div class="bar"><b>Morada Viva Imóveis</b><small>Plano Consultório</small></div></div></div>
+        <div class="phone"><div class="screen"><img src="img/predio-pronto.webp" alt="" width="1400" height="1079"><div class="bar"><b>Construtora Linha Mestra</b><small>Plano Autoridade</small></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="modelos">
+    <div class="wrap">
+      <div class="sec__head"><h2>Veja um site pronto do seu ramo</h2><p>Abra no celular e role até o fim. Os nomes são fictícios; no seu site entram o seu nome, as suas fotos e as suas cores.</p></div>
+      <div class="models">
+        <article class="model">
+          <div class="model__img"><img src="img/helena-duarte-retrato.webp" alt="Retrato da advogada no modelo de site de advocacia" width="576" height="720" loading="lazy" style="object-position:50% 25%"></div>
+          <div class="model__body">
+            <span class="tag">Plano Expresso · 1 página</span>
+            <h3>Advocacia</h3>
+            <ul><li>Áreas de atuação com a legislação de cada uma</li><li>Como funciona o atendimento, passo a passo</li><li>Perguntas frequentes, mapa e WhatsApp</li></ul>
+            <p class="price">R$ 597 <small>ou 3x de R$ 199 sem juros</small></p>
+            <div class="actions"><a class="btn btn--accent" href="https://vitoryunesquintana05-oss.github.io/modelo-advocacia-expresso/" target="_blank" rel="noopener">Ver o modelo ao vivo</a></div>
+          </div>
+        </article>
+        <article class="model">
+          <div class="model__img"><img src="img/destaque-inicio.webp" alt="Casa em destaque no modelo de site de imobiliária" width="1400" height="788" loading="lazy"></div>
+          <div class="model__body">
+            <span class="tag">Plano Consultório · 4 páginas</span>
+            <h3>Imobiliária</h3>
+            <ul><li>Busca e vitrine de imóveis com filtro</li><li>Ficha de cada imóvel com botão para agendar visita</li><li>Páginas de sobre, equipe e contato</li></ul>
+            <p class="price">R$ 997 <small>ou 3x de R$ 332,33 sem juros</small></p>
+            <div class="actions"><a class="btn btn--accent" href="https://vitoryunesquintana05-oss.github.io/modelo-imobiliaria-consultorio/" target="_blank" rel="noopener">Ver o modelo ao vivo</a></div>
+          </div>
+        </article>
+        <article class="model">
+          <div class="model__img"><img src="img/predio-pronto.webp" alt="Prédio entregue no modelo de site de construtora" width="1400" height="1079" loading="lazy"></div>
+          <div class="model__body">
+            <span class="tag">Plano Autoridade · 7 páginas</span>
+            <h3>Construtora</h3>
+            <ul><li>Obra subindo etapa por etapa na tela</li><li>Páginas para residencial, comercial e reformas</li><li>Agendamento de visita técnica no próprio site</li></ul>
+            <p class="price">R$ 1.497 <small>ou 3x de R$ 499 sem juros</small></p>
+            <div class="actions"><a class="btn btn--accent" href="https://vitoryunesquintana05-oss.github.io/modelo-construtora-autoridade/" target="_blank" rel="noopener">Ver o modelo ao vivo</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="como-funciona" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec__head"><h2>Como funciona</h2><p>Você conversa com uma pessoa só, do primeiro contato ao site no ar.</p></div>
+      <ol class="steps">
+        <li><b>Conversa de 15 minutos</b><span>Entendo o seu negócio e indico o plano certo.</span></li>
+        <li><b>Você manda o material</b><span>Textos, fotos, logotipo e dados. Se faltar algo, eu aviso.</span></li>
+        <li><b>Você aprova o layout</b><span>Vê o site antes de publicar e pede os ajustes do plano.</span></li>
+        <li><b>Site no ar</b><span>Publicado no seu domínio, pronto para receber contatos.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="precos" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec__head"><h2>Preço fixo, sem surpresa</h2><p>O 1º ano de domínio e hospedagem já está incluso em todos os planos.</p></div>
+      <div class="prices">
+        <table>
+          <thead><tr><th>Plano</th><th>Páginas</th><th>Prazo</th><th>Pix à vista</th><th>3x sem juros</th><th>Até 10x</th></tr></thead>
+          <tbody>
+            <tr><td>Expresso</td><td>1 página</td><td>24 horas úteis</td><td>R$ 567</td><td>3x R$ 199,00</td><td>10x R$ 66,87</td></tr>
+            <tr class="hl"><td>Consultório</td><td>até 4</td><td>3 dias úteis</td><td>R$ 947</td><td>3x R$ 332,33</td><td>10x R$ 111,67</td></tr>
+            <tr><td>Autoridade</td><td>até 7</td><td>5 dias úteis</td><td>R$ 1.422</td><td>3x R$ 499,00</td><td>10x R$ 167,67</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Valores cheios: R$ 597, R$ 997 e R$ 1.497. Pix com 5% de desconto. Parcelamento em até 10x com juros da maquininha.</p>
+      <div class="extras">
+        <div><b>Mensalidade opcional</b><span>Essencial por R$ 39/mês ou Acompanhamento por R$ 79/mês, com alterações, backup e relatório de visitas.</span></div>
+        <div><b>Sem entrada</b><span>Site e mensalidade em 12 parcelas a partir de R$ 97/mês. Depois, o site é seu.</span></div>
+        <div><b>Domínio no seu nome</b><span>Seus textos, fotos e contatos são seus. Você nunca fica preso.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="perguntas" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec__head"><h2>Perguntas frequentes</h2></div>
+      <div class="faq">
+        <details><summary>Já tenho Instagram. Preciso de site?</summary><p>O Instagram não aparece quando alguém pesquisa o seu serviço na sua cidade pelo Google. O site aparece e leva a pessoa direto para o seu WhatsApp.</p></details>
+        <details><summary>A mensalidade é obrigatória?</summary><p>Não. O 1º ano de domínio e hospedagem já está incluso. A mensalidade é para quem quer alterações todo mês, backup e relatório de visitas.</p></details>
+        <details><summary>Em quanto tempo o site fica pronto?</summary><p>De 24 horas úteis a 5 dias úteis, conforme o plano. O prazo começa quando o material completo chega e a entrada é paga.</p></details>
+        <details><summary>O meu site vai ficar igual ao modelo?</summary><p>Não. O modelo mostra a estrutura e o estilo. No seu site entram o seu nome, as suas fotos, os seus textos e as suas cores.</p></details>
+        <details><summary>Vou aparecer no Google?</summary><p>O site sai preparado para o Google, e o seu nome costuma aparecer em poucos dias. Buscas mais disputadas levam de 2 a 6 meses. Ninguém sério garante primeira página.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="final">
+        <h2>Vamos colocar o seu negócio na internet?</h2>
+        <p>Me chame no WhatsApp, me conte o que você faz e eu te mostro o modelo certo para o seu ramo.</p>
+        <a class="btn btn--accent" href="https://wa.me/5517981712836?text=Ol%C3%A1%2C%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Chamar no WhatsApp: (17) 98171-2836</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Vitor Yunes Quintana · Ituiutaba (MG)</span><span>Fotos dos modelos: Unsplash e imagens geradas por IA.</span></div></footer>
+
+<a class="wa" href="https://wa.me/5517981712836" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  gsap.registerPlugin(ScrollTrigger);
+  var tl=gsap.timeline({defaults:{ease:'expo.out'}});
+  if(window.SplitText){gsap.registerPlugin(SplitText);var s=SplitText.create('.split',{type:'lines,words',mask:'lines'});tl.from(s.words,{yPercent:110,duration:1.1,stagger:.035})}
+  tl.from('.hero .lede,.hero .cta,.facts li',{y:20,opacity:0,duration:.9,stagger:.08},.35)
+    .from('.phone',{y:120,opacity:0,duration:1.4,stagger:.12,ease:'power4.out'},.2);
+  gsap.to('.phone:nth-child(1)',{y:-40,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.phone:nth-child(3)',{y:-70,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.utils.toArray('.model').forEach(function(m){
+    gsap.from(m.querySelector('.model__img'),{clipPath:'inset(0 0 100% 0)',duration:1.3,ease:'expo.inOut',scrollTrigger:{trigger:m,start:'top 80%',once:true}});
+    gsap.from(m.querySelectorAll('.model__body > *'),{y:24,opacity:0,stagger:.07,duration:.8,ease:'power3.out',scrollTrigger:{trigger:m,start:'top 75%',once:true}});
+  });
+  gsap.from('.steps li',{y:40,opacity:0,stagger:.1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.steps',start:'top 82%',once:true}});
+  gsap.from('.final',{clipPath:'inset(0 50% 0 50% round 28px)',duration:1.3,ease:'expo.inOut',scrollTrigger:{trigger:'.final',start:'top 85%',once:true}});
+})();
+</script>
+
+</html>
